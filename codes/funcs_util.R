@@ -20,7 +20,7 @@ make_ngm <- function(rho, r1, p11, p22) {
     nrow = 2,
     byrow = TRUE
   )
-  
+
   rho * B / spectral_radius(B)
 }
 
@@ -36,16 +36,16 @@ extinction_prob <- function(R, p_list, k, tol = 1e-10) {
     G2 <- NM_PGF(par, R = R[2], k = k, p = p_list[[2]])
     c(par[1] - G1, par[2] - G2)
   }
-  
+
   fit <- nleqslv::nleqslv(
     x = c(1e-2, 1e-2),
     fn = eq_fixed_point,
     control = list(ftol = tol, xtol = tol)
   )
-  
+
   pmin(pmax(fit$x, 0), 1)
 }
 
 pick_fft_N <- function(dmax) {
-  as.integer(max(32, 2^(ceiling(log2(max(1, dmax))) + 1)))
+  as.integer(max(32, 2^(ceiling(log2(max(1, dmax))) + 2)))
 }

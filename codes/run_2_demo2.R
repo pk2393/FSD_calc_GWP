@@ -1,15 +1,13 @@
 ## Demo 2: likelihood surface for a simulated two-type dataset.
 
-rm(list = ls())
-
-code_dir <- "codes"
+code_dir <- "code"
 source(file.path(code_dir, "funcs_util.R"))
 source(file.path(code_dir, "funcs_solveH.R"))
 source(file.path(code_dir, "funcs_demo2.R"))
 
 library(ggplot2)
 
-out_dir <- "./results/demo2_surface_paper_sub075_k010_out"
+out_dir <- file.path("results", "demo2_surface_paper_sub075_k010_out")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 n_index <- c(20L, 20L)
@@ -17,19 +15,13 @@ max_gen <- 200L
 max_total <- 120L
 max_resim <- 200L
 
-scenario <- list(
-  rho = 0.75,
-  k = 0.10,
-  seed = 1234L
-)
+rho_true <- 0.75
+k_true <- 0.10
+seed0 <- 1234L
 
-## Code convention: rows are offspring types and columns are parent types.
-M_contact <- matrix(
-  c(4.3, 3.0,
-    1.3, 2.7),
-  nrow = 2,
-  byrow = TRUE
-)
+## Rows are offspring types and columns are parent types.
+M_contact <- matrix(c(5.5, 1.3,
+                      3.9, 4.6), nrow = 2, byrow = TRUE)
 ngm_base <- normalize_by_spectral_radius(M_contact)
 
 opts_mle <- list(
@@ -57,10 +49,6 @@ fill_cols <- c(
   "#F7FBFF", "#DEEBF7", "#C6DBEF", "#9ECAE1",
   "#6BAED6", "#4292C6", "#2171B5", "#084594"
 )
-
-rho_true <- scenario$rho
-k_true <- scenario$k
-seed0 <- scenario$seed
 
 cat("\nDemo 2: simulated dataset, likelihood surface, and PMF at MLE\n")
 cat(sprintf("true rho = %.3f, true k = %.3f\n", rho_true, k_true))
